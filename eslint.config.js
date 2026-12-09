@@ -4,7 +4,7 @@ import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage', '.qa', 'android/**/build/**', 'android/.gradle/**'] },
+  { ignores: ['dist', '.firebase-hosting', 'node_modules', 'coverage', '.qa', 'android/**/build/**', 'android/.gradle/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

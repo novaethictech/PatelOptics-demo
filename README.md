@@ -30,6 +30,12 @@ Run `npm run build`. Upload `dist/` to a static host. `npm run preview` serves t
 
 Netlify SPA redirects are included in dist; vercel.json provides Vercel routing. Other hosts should serve index.html for application routes. Use the site root; subdirectory hosting requires configuring both Vite base and router basename.
 
+### Firebase Hosting
+
+`npm run build:firebase` creates a build for `/PatelOptics-demo/` under `.firebase-hosting/`. The included `firebase.json` targets the `novaethic-tech` Hosting site and handles deep links. Deploy with `firebase deploy --only hosting --project novaethic-tech --account novaethic.tech@gmail.com` after building.
+
+Firebase Hosting releases replace the site's entire deployed file set and configuration. This configuration was created for a site with no existing live release; if other projects are added to the same site, incorporate their files and routing rules before the next deploy.
+
 ## Validation
 
 Run `npm run typecheck`, `npm run lint`, and `npm test`. Business tests cover bills, payments, stock, orders, exports and samples. The pure helpers in src/test-support are used only by inherited tests and contain no network or persistence connections.

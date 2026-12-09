@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "novaethic-tech",
+    "public": ".firebase-hosting",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "/PatelOptics-demo", "destination": "/PatelOptics-demo/index.html" },
+      { "source": "/PatelOptics-demo/**", "destination": "/PatelOptics-demo/index.html" }
+    ]
+  }
+}

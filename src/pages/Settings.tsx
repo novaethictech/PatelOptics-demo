@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Save, Store } from 'lucide-react';
 import { useDatabase } from '../store';
 import { saveSettings } from '../services/business';
@@ -32,7 +33,7 @@ export default function Settings() {
         </div></div></Card>
         <Card><SectionHeader title="Appearance" subtitle="Choose a palette for this demo" /><div className="card-content"><ThemePicker value={value.theme} onChange={theme => set('theme', theme)} /><div className="setting-row"><div><strong>Compact interface</strong><small>Use smaller controls and tighter rows</small></div><button type="button" role="switch" aria-label="Compact interface" aria-checked={value.compact} className={`switch ${value.compact ? 'on' : ''}`} onClick={() => set('compact', !value.compact)}><span /></button></div></div></Card>
         <div className="settings-save"><p>Changes apply to this browser’s demo workspace.</p><Button type="submit" disabled={busy}><Save size={16} />{busy ? 'Saving…' : 'Save settings'}</Button></div>
-      </div><aside className="settings-aside"><Card><SectionHeader title="About this workspace" /><div className="card-content"><p className="demo-intro">Patel Optics - Demo is a portfolio showcase. Every starting record is fictional. Changes are stored in your browser and can be reset from Demo & exports.</p><a className="btn btn-secondary" href="/backup">Demo details & reset</a></div></Card></aside></div>
+      </div><aside className="settings-aside"><Card><SectionHeader title="About this workspace" /><div className="card-content"><p className="demo-intro">Patel Optics - Demo is a portfolio showcase. Every starting record is fictional. Changes are stored in your browser and can be reset from Demo & exports.</p><Link className="btn btn-secondary" to="/backup">Demo details & reset</Link></div></Card></aside></div>
     </form><BillSeriesSettings /><ProductSeriesSettings />
   </div>;
 }

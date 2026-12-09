@@ -11,7 +11,7 @@ import { money } from '../utils/format';
 import { leaveAfterSave, useUnsavedWork } from './UnsavedWork';
 
 export function Logo({ small = false }: { small?: boolean }) {
-  return <span className={`brand-mark ${small ? 'small' : ''}`} aria-hidden="true"><img src="/icon-192.png" width="192" height="192" alt="" decoding="async" /></span>;
+  return <span className={`brand-mark ${small ? 'small' : ''}`} aria-hidden="true"><img src={`${import.meta.env.BASE_URL}icon-192.png`} width="192" height="192" alt="" decoding="async" /></span>;
 }
 export function Button({ variant = 'primary', className = '', children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' | 'ghost' | 'danger' }) {
   return <button type="button" className={`btn btn-${variant === 'danger' ? 'secondary danger-action' : variant} ${className}`} {...props}>{props['aria-busy'] && <LoadingIndicator label="" />}{children}</button>;
