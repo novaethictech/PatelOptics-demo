@@ -1,0 +1,26 @@
+/* Palette tokens come from data/themes.ts. Overlay and component behavior only. */
+@media screen {
+  :root { color: var(--text); background: var(--bg); scrollbar-gutter: stable; }
+  .btn-primary, [data-theme="dark"] .btn-primary, .brand-mark, .skip-link { color: var(--on-accent); }
+  .modal::backdrop, .navigation-drawer::backdrop { background: var(--overlay); backdrop-filter: none; }
+  .modal { max-width: calc(100% - 20px); overscroll-behavior: contain; box-shadow: 0 24px 80px rgb(0 0 0 / 24%); }
+  .modal, .modal-header, .modal-body { color: var(--text); background: var(--surface); }
+  .modal-header { gap: 16px; }
+  .modal-header > div { min-width: 0; }
+  .modal-header h2 { line-height: 1.35; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
+  .modal-header p { line-height: 1.6; }
+  .modal-header .icon-btn { flex-shrink: 0; }
+  .overlay-open { overscroll-behavior: none; }
+  .navigation-drawer { padding: 0; margin: 0; border: 0; border-right: 1px solid var(--border); border-radius: 0;
+    width: min(320px, calc(100vw - 48px)); max-width: none; height: 100dvh; max-height: 100dvh;
+    overflow: hidden; color: var(--text); background: var(--sidebar); overscroll-behavior: contain; }
+  .navigation-drawer .sidebar { position: relative; inset: auto; width: 100%; height: 100%; border: 0;
+    padding: 24px 16px 0; transform: none; visibility: visible; transition: none; }
+  .navigation-drawer .brand { padding-right: 36px; }
+  .navigation-drawer .sidebar > .icon-btn { display: inline-flex; width: 44px; height: 44px; right: 8px; top: 20px; }
+  .navigation-drawer .sidebar nav { min-height: 0; overscroll-behavior: contain; }
+  .navigation-drawer .sidebar-bottom { flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
+
+  .toast { background: var(--text); color: var(--bg); border-color: var(--border); }
+}
+@media print { .navigation-drawer { display: none !important; } }

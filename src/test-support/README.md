@@ -1,0 +1,1 @@
+Pure compatibility helpers for the inherited business tests. They validate record relationships and simulated snapshots. They are not imported by the application and contain no persistence, credentials, backend SDK or network connections.

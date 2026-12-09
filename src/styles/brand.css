@@ -1,0 +1,118 @@
+/* Original artwork is shared by every appearance, including printed documents. */
+.brand-mark { overflow: hidden; background: #17181a; }
+.brand-mark > img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+.brand-wordmark { display: block; width: 144px; height: auto; object-fit: contain; flex-shrink: 0; background: #17181a; border-radius: 8px; }
+.invoice-brand > img.brand-wordmark { width: 112px; height: auto; border-radius: 4px; }
+.invoice-brand { min-width: 0; }
+.invoice-brand > div { min-width: 0; }
+.invoice-brand h2 { overflow-wrap: anywhere; }
+.logo-upload > img.brand-wordmark { width: 126px; height: auto; border-radius: 8px; }
+
+@media screen {
+  .industrial-shell .brand { min-height: 84px; width: 100%; justify-content: center; }
+  .industrial-shell .brand > .brand-mark { display: none; }
+  .industrial-shell .brand-wordmark { width: 136px; max-width: 100%; padding: 5px; }
+  .industrial-shell .profile > .brand-mark, .industrial-shell .topbar-actions .icon-btn > .brand-mark { display: inline-flex; width: 32px; height: 32px; border-radius: 8px; background: #17181a; }
+  .industrial-shell .profile > .brand-mark { flex-shrink: 0; }
+  .admin-profile > .brand-mark { width: 64px; height: 64px; border-radius: 14px; background: #17181a; }
+  .sidebar-rail .desktop-sidebar .brand { min-height: 42px; }
+  .sidebar-rail .desktop-sidebar .brand > .brand-wordmark { display: none; }
+  .sidebar-rail .desktop-sidebar .brand > .brand-mark { display: inline-flex; width: 38px; height: 38px; background: #17181a; }
+  .brand:focus-visible { outline: 2px solid var(--sidebar-accent); outline-offset: 4px; border-radius: 8px; }
+  .install-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .install-brand .brand-wordmark { width: 92px; padding: 5px; }
+
+  .brand-theme-intro { display: flex; gap: 20px; align-items: center; padding: 18px; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+  .brand-theme-intro .brand-wordmark { width: 126px; padding: 8px; }
+  .brand-theme-intro > div { min-width: 0; }
+  .brand-theme-intro strong { font-size: 16px; color: var(--text); }
+  .brand-theme-intro p { margin: 4px 0 12px; color: var(--text-muted); }
+  .brand-theme-intro small { display: block; margin-top: 8px; color: var(--text-muted); font-size: 12px; }
+  .brand-auto { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--control-border); background: var(--surface); color: var(--text); border-radius: 8px; font-size: 13px; }
+  .brand-auto.chosen { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); }
+  .brand-auto:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .brand-theme-collection .theme-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .brand-theme-collection .theme-preview { height: 82px; border-radius: 6px; }
+
+  .workspace-boot { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 32px 20px max(32px, env(safe-area-inset-bottom)); gap: 28px; text-align: center; background: var(--bg); color: var(--text); }
+  .workspace-boot > .brand-wordmark { width: 218px; padding: 14px; border-radius: 16px; }
+  .workspace-boot-copy { width: min(100%, 460px); }
+  .workspace-boot-copy .eyebrow { color: var(--text-muted); font-size: 11px; letter-spacing: .16em; }
+  .workspace-boot h1 { margin: 8px 0 12px; font-size: 24px; line-height: 1.3; }
+  .workspace-boot p { margin: 8px 0; color: var(--text-muted); overflow-wrap: anywhere; }
+  .workspace-boot .btn { margin-top: 16px; }
+  .workspace-boot-progress { height: 3px; width: 140px; margin: 28px auto 0; overflow: hidden; border-radius: 8px; background: var(--border); }
+  .workspace-boot-progress > span { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--accent); animation: brand-progress 1.6s ease-in-out infinite; }
+  @keyframes brand-progress { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+
+  :root[data-theme^="patel-optics-"] {
+    --radius-sm: 8px; --radius-md: 10px; --radius-panel: 14px; --radius-dialog: 16px;
+    --motion-ui: 160ms; --chart-comparison: #8296A6;
+    --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent);
+    accent-color: var(--accent); scrollbar-color: var(--control-border) var(--bg);
+  }
+  :root[data-theme^="patel-optics-"] :is(.card, .metric, .single-billing) { border-radius: var(--radius-panel); box-shadow: 0 2px 12px rgb(0 0 0 / 3%); }
+  :root[data-theme="patel-optics-dark"] :is(.card, .metric, .single-billing) { box-shadow: 0 1px 0 rgb(255 255 255 / 3%), 0 4px 16px rgb(0 0 0 / 12%); }
+  :root[data-theme^="patel-optics-"] .page { animation: brand-page-in 180ms ease-out both; }
+  @keyframes brand-page-in { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  :root[data-theme^="patel-optics-"] .topbar { background: var(--surface); border-bottom-color: var(--border); }
+  :root[data-theme^="patel-optics-"] :is(.sidebar, .navigation-drawer) { background: #17181a; }
+  :root[data-theme^="patel-optics-"] .sidebar .nav-group a { border-radius: 8px; }
+  :root[data-theme^="patel-optics-"] .sidebar .nav-group a.active { box-shadow: inset 3px 0 #65bbfa; }
+  :root[data-theme^="patel-optics-"] :is(.btn-primary, .switch.on) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%); }
+  :root[data-theme^="patel-optics-"] :is(button, a, input, textarea, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  :root[data-theme^="patel-optics-"] :is(input, select, textarea)::placeholder { color: var(--text-muted); opacity: .85; }
+  :root[data-theme^="patel-optics-"] .single-billing :is(input:not([type="checkbox"]), select, textarea),
+  :root[data-theme^="patel-optics-"] :is(.billing-phone-combined, .billing-discount-inputs) { border-color: var(--control-border); }
+  :root[data-theme^="patel-optics-"] .single-billing :is(.billing-phone-combined > input, .billing-country-search > input, .billing-existing .search-input > input) { border: 0; }
+  :root[data-theme^="patel-optics-"] :is(.billing-phone-combined, .billing-discount-inputs):focus-within { border-color: var(--accent); }
+  :root[data-theme^="patel-optics-"] .single-billing :is(input, select, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  :root[data-theme^="patel-optics-"] .modal { box-shadow: var(--dialog-shadow); }
+  :root[data-theme="patel-optics-dark"] .order-pending { --order-color: #FDA4A4; }
+  :root[data-theme="patel-optics-dark"] .order-process { --order-color: #7DD3FC; }
+  :root[data-theme="patel-optics-dark"] .order-arrived { --order-color: #FDE083; }
+  :root[data-theme="patel-optics-dark"] .order-delivered { --order-color: #86EFAC; }
+  :root[data-theme^="patel-optics-"] .recharts-default-tooltip { background: var(--surface) !important; color: var(--text); border: 1px solid var(--control-border) !important; border-radius: 10px; box-shadow: var(--dialog-shadow); }
+  :root[data-theme^="patel-optics-"] .recharts-tooltip-label { color: var(--text); }
+  @media (hover: hover) and (pointer: fine) {
+    .brand-auto:hover { background: var(--accent-soft); border-color: var(--accent); }
+    :root[data-theme^="patel-optics-"] .btn { transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease; }
+    :root[data-theme^="patel-optics-"] .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    :root[data-theme^="patel-optics-"] .btn:active:not(:disabled) { transform: translateY(0); }
+  }
+  @media (max-width: 900px) {
+    .industrial-shell .navigation-drawer .brand { justify-content: flex-start; padding-left: 10px; }
+    .industrial-shell .navigation-drawer .brand-wordmark { width: 140px; }
+    :root[data-theme^="patel-optics-"] .mobile-nav { background: var(--surface); border-color: var(--border); box-shadow: var(--floating-shadow); }
+    :root[data-theme^="patel-optics-"] .mobile-nav a.active { color: var(--accent-text); background: var(--accent-soft); border-radius: 10px; }
+    :root[data-theme^="patel-optics-"] .topbar .icon-btn { min-width: 44px; min-height: 44px; }
+  }
+  @media (max-width: 600px) {
+    .invoice-brand > img.brand-wordmark { width: 78px; }
+    /* Prevent mobile browser focus-zoom and keep every form comfortable to tap. */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+    .single-billing :is(input:not([type="checkbox"]), select, textarea), .order-details-form :is(input, select) { font-size: 16px; }
+    :is(.single-billing, .modal, .page) :is(.btn, .icon-btn, .billing-dropdown-toggle, .billing-calendar-button) { min-height: 44px; }
+    .single-billing :is(input:not([type="checkbox"]), select, textarea), .billing-phone-combined { min-height: 44px; }
+    .billing-dropdown-option, .billing-country-options .billing-dropdown-option { min-height: 44px; }
+    .billing-country-menu { max-width: min(360px, calc(100vw - 56px)); }
+    .brand-theme-intro { flex-wrap: wrap; gap: 14px; padding: 16px; }
+    .brand-theme-intro .brand-wordmark { width: 104px; }
+    .brand-theme-intro > div { flex: 1 1 170px; }
+    .brand-auto { min-height: 44px; }
+    .brand-theme-collection .theme-picker { grid-template-columns: minmax(0, 1fr); }
+    .install-brand { flex-wrap: wrap; }
+    :root[data-theme^="patel-optics-"] .single-billing { border-radius: 12px; }
+    :root[data-theme^="patel-optics-"] :is(.mobile-nav button, .mobile-nav a) { min-width: 0; min-height: 56px; }
+    :root[data-theme^="patel-optics-"] .mobile-nav { padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right)); }
+    :is(button, a) { touch-action: manipulation; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .workspace-boot-progress > span { animation: none; width: 100%; }
+    :root[data-theme^="patel-optics-"] .page { animation: none; }
+    :root[data-theme^="patel-optics-"] .btn { transition: none; transform: none !important; }
+  }
+}
+@media print {
+  .invoice-brand > img.brand-wordmark { width: 30mm; height: auto; max-height: 18mm; object-fit: contain; print-color-adjust: exact; }
+}

@@ -1,0 +1,17 @@
+.customer-payment-cell { display: grid; justify-items: start; gap: 6px; }
+.customer-payment-cell small { max-width: 210px; color: var(--muted); font-size: .72rem; line-height: 1.4; }
+.customers-page td .row-actions .btn { min-height: 32px; padding: 5px 9px; font-size: .73rem; }
+.family-account-notice { display: grid; gap: 9px; padding: 13px 15px; margin: 14px 0; border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border)); border-radius: 9px; background: var(--accent-soft); color: var(--text); font-size: .8rem; }
+.family-account-notice h3 { display: flex; align-items: center; gap: 7px; margin: 0; font-size: .85rem; }
+.family-account-notice > div { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
+.family-account-notice p { margin: 0; color: var(--muted); font-size: .73rem; }
+.customer-bill { padding: 14px 15px; margin: 10px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.customer-bill-linked { border-left: 3px solid var(--accent); }
+.customer-bill-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.customer-bill-heading > small { color: var(--muted); margin-left: auto; font-size: .73rem; }
+.customer-bill-people { display: grid; gap: 7px; margin-block: 12px; font-size: .8rem; }
+.customer-bill-people > span { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.customer-bill-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: .8rem; }
+.customer-bill-footer > span > small { display: block; margin-top: 5px; color: var(--muted); font-size: .72rem; }
+.customer-bill-footer .btn { min-height: 32px; padding: 5px 9px; font-size: .73rem; }
+@media (max-width: 540px) { .customer-bill-heading > small { margin-left: 0; width: 100%; } .customer-bill-footer > .row-actions { width: 100%; } }

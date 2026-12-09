@@ -1,0 +1,138 @@
+/* Usability foundations. Palettes are generated from data/themes.ts; print sizes stay independent. */
+/* Loaded after page styles: shared screen refinements use existing palette/density tokens. */
+@media screen {
+  .app-shell { --ui-duration: 140ms; --ui-ease: cubic-bezier(.2, 0, 0, 1); }
+  .app-shell .page-heading h1 { font-size: clamp(26px, 2.3vw, 32px); letter-spacing: -.025em; line-height: 1.25; }
+  .app-shell .page-heading p { margin-top: 7px; line-height: 1.6; }
+  .app-shell :is(.card, .metric) { border-radius: 12px; }
+  .app-shell .card { box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 4%, transparent); }
+  .app-shell .page > .card + .card { margin-top: 20px; }
+  .app-shell .section-heading h2 { font-size: 16px; letter-spacing: -.015em; }
+  .app-shell :is(.metric-detail, .card-bottom, .form-note) { font-size: 12px; line-height: 1.55; }
+  .app-shell .metric > strong { letter-spacing: -.025em; }
+  .app-shell .table-title { text-align: left; line-height: 1.5; }
+  .app-shell :is(.table-title, .text-link, .arrow-link) { border-radius: 4px; }
+  .app-shell tbody tr:focus-within { background: var(--accent-soft); }
+  .app-shell :is(.toolbar, .card-bottom, .section-heading) { gap: 12px; }
+  .app-shell .toolbar > .search-input { flex: 1 1 240px; }
+  .app-shell .empty-state { padding: 36px 20px; }
+  .app-shell .empty-state > span { background: var(--accent-soft); color: var(--accent-text); border-radius: 12px; }
+  .app-shell .empty-state p { max-width: 42ch; line-height: 1.6; margin-inline: auto; }
+  .app-shell :is(.btn, .icon-btn, .text-link, .table-title, .period-buttons button, .segmented button),
+  .modal :is(.btn, .icon-btn) { transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease; }
+  .app-shell .btn:active:not(:disabled), .modal .btn:active:not(:disabled) { transform: translateY(1px); }
+  .app-shell .btn:disabled, .modal .btn:disabled { transform: none; }
+  .app-shell .btn:focus-visible, .modal .btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .app-shell :is(.period-buttons button, .segmented button)[aria-pressed="true"] { color: var(--accent-text); background: var(--accent-soft); }
+  .app-shell .nav-group a { transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+  .app-shell .nav-group a:focus-visible { outline-color: var(--sidebar-accent); outline-offset: -2px; }
+  .app-shell .sidebar nav { scrollbar-width: thin; scrollbar-color: var(--sidebar-border) transparent; }
+  .app-shell .sidebar nav::-webkit-scrollbar { width: 4px; }
+  .app-shell .sidebar nav::-webkit-scrollbar-thumb { background: var(--sidebar-border); border-radius: 4px; }
+  .app-shell .single-billing :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 14px; }
+  .app-shell .single-billing :is(.field > span, .billing-phone-field > label, .billing-choices > legend) { font-size: 13px; line-height: 1.5; }
+  .app-shell .single-billing :is(.field > small, .billing-entry-actions > small, .customer-lookup-hint, .customer-lookup header p, .customer-lookup header small, .billing-party > span, .billing-scan .scan-message) { font-size: 12px; line-height: 1.5; }
+  .app-shell .single-billing :is(.billing-item-title strong, .billing-choices label, .customer-lookup-result strong, .billing-dropdown-option) { font-size: 14px; }
+  .app-shell .single-billing :is(.billing-item-title small, .customer-lookup-result small, .customer-lookup-visit, .billing-dropdown-option small) { font-size: 12px; }
+  .app-shell .billing-number { gap: 8px 14px; }
+  .app-shell .billing-number > small { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+  .app-shell .billing-number h1 { padding: 8px 14px; border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--border)); }
+  .app-shell .billing-existing { margin-top: 24px; padding-top: 22px; }
+  .app-shell .customer-lookup h2 { font-size: 16px; }
+  .app-shell .billing-checkout-actions { border-color: color-mix(in srgb, var(--accent) 24%, var(--border)); }
+  .app-shell .billing-checkout-total strong { font-size: 24px; }
+  .app-shell .billing-checkout-total small { font-size: 12px; }
+  .app-shell .workspace-skeleton { margin: 0 auto; padding: 12px 0; min-height: 360px; }
+  .loading-caption { display: block; margin-bottom: 20px; font-size: 14px; color: var(--muted); }
+  .workspace-skeleton .skeleton-title { max-width: 65%; }
+  .workspace-skeleton :is(.skeleton-line, .skeleton-block) { animation: ui-loading 1.6s ease-in-out infinite alternate; }
+  @keyframes ui-loading { from { opacity: .5; } to { opacity: 1; } }
+  @media (hover: hover) and (pointer: fine) {
+    .app-shell :is(.text-link, .table-title):hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  }
+  @media (max-width: 900px) {
+    .app-shell .mobile-nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: calc(76px + env(safe-area-inset-bottom)); padding-inline: 4px; }
+    .app-shell .mobile-nav :is(a, button) { min-width: 0; min-height: 64px; padding: 6px 2px; gap: 3px; justify-content: flex-start; }
+    .app-shell .mobile-nav :is(a, button) > span { font-size: 12px; line-height: 1.2; white-space: normal; text-align: center; }
+    .app-shell .mobile-nav svg { flex: none; }
+    .app-shell .status-bar { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .app-shell .main-shell { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+    .app-shell :is(.global-search, .topbar .icon-btn) { min-width: 40px; min-height: 40px; }
+    .app-shell .topbar-actions { gap: 4px; }
+    .app-shell :is(.text-link, .arrow-link, .table-title, .segmented button, .period-buttons button) { min-height: 44px; }
+    .app-shell .table-title { display: inline-flex; align-items: center; }
+    .app-shell .single-billing .billing-dropdown-toggle,
+    .app-shell .customer-lookup-search > button { min-width: 40px; min-height: 40px; }
+    .app-shell .billing-delivery-presets button { min-height: 44px; }
+    .app-shell .single-billing :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px; }
+  }
+  @media (max-width: 700px) {
+    .app-shell .dashboard-table .responsive-table { min-width: 0; }
+    .app-shell .dashboard-table .responsive-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 16px 18px; }
+    .app-shell .dashboard-table .responsive-table td { padding: 0; grid-column: auto; }
+    .app-shell .dashboard-table .responsive-table td:first-child { grid-column: 1 / -1; }
+    .app-shell .dashboard-table .responsive-table td:first-child::before { display: none; }
+    .app-shell .dashboard-table .responsive-table td { text-align: left; width: auto; }
+    .app-shell .dashboard-table .responsive-table td small { display: block; }
+    .app-shell .dashboard-table .responsive-table td::before { color: var(--muted); }
+    .app-shell .card > .table-wrap:has(.responsive-table) { max-height: none; }
+    .app-shell .workspace-skeleton .skeleton-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app-shell .section-heading { padding: 18px; }
+    .app-shell .toolbar { padding: 16px; }
+    .app-shell .toolbar > .search-input { flex-basis: 100%; max-width: none; }
+    .app-shell .card-bottom { flex-wrap: wrap; }
+    .app-shell .single-billing .billing-choices label { min-height: 44px; font-size: 13px; }
+    .app-shell .single-billing .lens-add-another { min-height: 44px; font-size: 13px; }
+    .app-shell .billing-entry-actions > small { gap: 5px; }
+    .app-shell .billing-checkout-buttons > .btn { flex: 1 1 160px; }
+    .app-shell .setting-row { flex-wrap: wrap; gap: 12px; }
+    .app-shell .setting-row > div:first-child { flex: 1 0 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .app-shell *, .app-shell *::before, .app-shell *::after, .modal, .modal *, .workspace-skeleton * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+}
+.activity-feed-row { display: flex; align-items: start; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.activity-feed-row:last-child { border: 0; }
+.activity-feed-row > div { display: grid; flex: 1; min-width: 0; gap: 6px; }
+.activity-feed-row strong { font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.activity-feed-row small { color: var(--muted); font-size: .72rem; line-height: 1.5; }
+.activity-feed-row .btn { min-height: 34px; padding: 6px 9px; font-size: .73rem; }
+.activity-summary { font-weight: 550; overflow-wrap: anywhere; }
+.activity-record { margin-block: 16px; border: 1px solid var(--border); border-radius: 9px; overflow: hidden; }
+.activity-record > header { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding: 12px; background: var(--surface-alt); }
+.activity-record > header > span { display: grid; min-width: 0; gap: 5px; }
+.activity-record strong, .activity-record small { overflow-wrap: anywhere; }
+.activity-record > header small { font-size: .68rem; color: var(--muted); }
+.activity-record table { table-layout: fixed; min-width: 500px; width: 100%; }
+.activity-record th, .activity-record td { width: 33.33%; padding: 9px 11px; font-size: .75rem; line-height: 1.55; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; vertical-align: top; }
+.activity-record tbody th { font-weight: 500; color: var(--muted); }
+@media (max-width: 540px) { .activity-feed-row { flex-wrap: wrap; padding: 13px; gap: 9px; } .activity-feed-row > .btn { margin-left: 43px; } }
+@media screen {
+  .field .inline-error { color: var(--danger); font-weight: 500; }
+  .field:has(input[aria-invalid="true"]) > span { color: var(--danger); }
+  .search-results section { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .search-results section h3 { padding: 6px; }
+  .search-results section > button { width: 100%; text-align: left; }
+  #main-content:focus, #main-content h1:focus { outline: none; }
+  .topbar .breadcrumb { min-width: 0; flex: 1; }
+  .topbar .breadcrumb > strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .breadcrumb > .icon-btn, .topbar-actions { flex-shrink: 0; }
+  .settings-save { flex-wrap: wrap; }
+  .info-line, .alert, td, .setting-row { overflow-wrap: anywhere; }
+  @media (max-width: 700px) {
+    .responsive-table thead { display: table-header-group; position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .responsive-table thead tr, .responsive-table thead th { display: table-row; }
+    .metric-top > span, .metric-detail, .responsive-table td::before, .badge, .card-bottom, .pos-mobile-dock small, .mobile-nav a span, .mobile-nav button span, .status-bar, .nav-label { font-size: 12px; line-height: 1.5; }
+    .field > span, .field > small, .pos-customer-select small, .section-heading p, .form-note { font-size: 13px; }
+    .metric { min-height: 0; height: auto; }
+    .metric-top { align-items: flex-start; }
+    .form-actions { flex-wrap: wrap; }
+    .settings-grid, .form-grid, .pos-customer, .page-heading, .heading-actions { min-width: 0; }
+    .form-grid > *, .field, .customer-profile > * { min-width: 0; }
+  }
+  @media (max-width: 360px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .quick-sku-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}

@@ -1,0 +1,12 @@
+/* Keep each scrollable header in one opaque layer. Collapsed cell borders can
+   leave a subpixel seam through which a scrolled row is painted. Print is separate. */
+@media screen and (min-width: 701px) {
+  .table-wrap > table { border-collapse: separate; border-spacing: 0; }
+  .table-wrap > table > thead { position: sticky; top: 0; z-index: 2; background: var(--surface-2); }
+  .table-wrap > table > thead > tr > th {
+    position: static; background: var(--surface-2); background-clip: border-box;
+    border-top: 0; border-bottom: 0;
+    box-shadow: inset 0 1px 0 var(--border), inset 0 -1px 0 var(--border);
+  }
+  .history-card .table-wrap > table > thead { background: var(--surface-2); }
+}

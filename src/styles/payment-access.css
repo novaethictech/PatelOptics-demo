@@ -1,0 +1,18 @@
+.history-bill-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.history-bill-actions .btn { min-height: 32px; padding: 5px 9px; font-size: .73rem; white-space: nowrap; }
+.payment-remaining { color: var(--text); font-weight: 650; }
+.customer-order-links { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; max-width: 240px; }
+.customer-order-links button { cursor: pointer; }
+.customer-order-links button:hover { filter: brightness(.94); }
+.customer-order-links .badge { padding: 4px 7px; }
+.payment-bill-picker { display: grid; gap: 10px; }
+.payment-bill-choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
+.payment-bill-choice:hover, .payment-bill-choice:focus-visible { border-color: var(--accent); background: var(--surface-alt, var(--surface)); }
+.payment-bill-choice > span:first-child { display: grid; gap: 5px; }
+.payment-bill-choice small { display: block; color: var(--muted); line-height: 1.45; font-size: .75rem; }
+.payment-bill-choice .payment-bill-due { flex-shrink: 0; text-align: right; }
+@media (max-width: 700px) {
+  .history-bill-actions .btn { min-height: 39px; }
+  .payment-bill-choice { gap: 10px; padding: 12px; }
+  .payment-bill-choice .payment-bill-due { font-size: .9rem; }
+}

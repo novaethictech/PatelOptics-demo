@@ -1,0 +1,52 @@
+@media screen {
+  .optics-loader { display: inline-flex; vertical-align: middle; color: var(--accent-text); font-size: .875rem; font-weight: 500; line-height: 1.5; }
+  .optics-loader-content { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+  .optics-loader-label { overflow-wrap: anywhere; }
+  .optics-loader-mark { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none; width: 44px; height: 30px; overflow: hidden; }
+  .optics-loader-mark i { display: block; flex: none; width: 19px; height: 22px; border: 2px solid currentColor; border-radius: 8px 8px 10px 10px; animation: optics-focus 2s ease-in-out infinite; }
+  .optics-loader-mark i:nth-child(2) { animation-delay: .18s; }
+  .optics-loader-mark b { position: absolute; width: 8px; height: 5px; border-top: 2px solid currentColor; border-radius: 50%; top: 10px; left: 18px; }
+  .optics-loader-mark::after { content: ''; position: absolute; inset: 2px auto 2px -16px; width: 14px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--surface) 80%, transparent), transparent); transform: translateX(-16px); animation: optics-scan 2.4s ease-in-out infinite; }
+  .login-submit .optics-loader, .btn-primary .optics-loader { color: inherit; }
+
+  /* Startup and route fallbacks share a centered, theme-aware presentation. */
+  .workspace-boot { min-height: 100svh; min-height: 100dvh; padding-block: max(28px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-bottom)); gap: 24px; }
+  .workspace-boot-copy { margin-inline: auto; }
+  .workspace-boot .optics-loader-login { display: flex; width: fit-content; max-width: 100%; margin: 20px auto 0; }
+  .workspace-boot .optics-loader-content { flex-direction: column; gap: 16px; }
+  .workspace-boot .optics-loader-mark, .optics-loader-page .optics-loader-mark { width: 68px; height: 48px; gap: 6px; }
+  .workspace-boot .optics-loader-mark i, .optics-loader-page .optics-loader-mark i { width: 29px; height: 33px; border-width: 2.5px; border-radius: 11px 11px 14px 14px; }
+  .workspace-boot .optics-loader-mark b, .optics-loader-page .optics-loader-mark b { top: 17px; left: 28px; width: 12px; border-top-width: 2.5px; }
+  .workspace-boot .optics-loader-mark::after, .optics-loader-page .optics-loader-mark::after { animation-name: optics-scan-large; }
+  .workspace-skeleton.workspace-route-loading { display: grid; place-items: center; width: 100%; min-height: 100svh; max-width: none; margin: 0; padding: 28px 20px; text-align: center; }
+  .main-content .workspace-route-loading { min-height: max(280px, calc(100svh - 190px)); }
+  .route-loading-content { width: min(100%, 360px); animation: optics-reveal 180ms ease-out 160ms both; }
+  .optics-loader-page .optics-loader-content { flex-direction: column; gap: 20px; }
+  .optics-loader-page { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .optics-loader-page .optics-loader-mark { color: var(--accent-text); }
+  .route-loading-content > p { margin: 10px 0 0; font-size: .875rem; line-height: 1.6; color: var(--text-muted, var(--muted)); }
+
+  /* Brief actions finish without a flash. The centered status never captures taps. */
+  .workspace-loading { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 20px; pointer-events: none; animation: optics-reveal 180ms ease-out 200ms both; }
+  .optics-loader-background .optics-loader-content { padding: 16px 22px; max-width: min(360px, calc(100vw - 40px)); border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: 0 12px 40px color-mix(in srgb, var(--text) 12%, transparent); }
+
+  /* Login keeps its form in place while the status is centered over the viewport. */
+  .login-page .optics-loader-login { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); animation: optics-reveal 150ms ease-out 180ms both; }
+  .login-page .optics-loader-login .optics-loader-content { flex-direction: column; gap: 18px; width: min(320px, 100%); padding: 28px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 12px 40px color-mix(in srgb, var(--text) 10%, transparent); text-align: center; }
+  @keyframes optics-reveal { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes optics-focus { 0%, 100% { opacity: .6; transform: scale(.94); } 50% { opacity: 1; transform: scale(1); } }
+  @keyframes optics-scan { 0%, 20% { transform: translateX(0); opacity: 0; } 35% { opacity: .8; } 75%, 100% { transform: translateX(76px); opacity: 0; } }
+  @keyframes optics-scan-large { 0%, 20% { transform: translateX(0); opacity: 0; } 35% { opacity: .8; } 75%, 100% { transform: translateX(100px); opacity: 0; } }
+  @media (max-width: 540px) {
+    .workspace-boot > .brand-wordmark { width: 184px; }
+    .workspace-boot h1 { font-size: 22px; }
+    .workspace-boot p { font-size: .9375rem; }
+    .workspace-boot { gap: 20px; }
+    .optics-loader-background .optics-loader-content { gap: 10px; padding: 14px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .optics-loader-mark i, .optics-loader-mark::after, .workspace-loading, .route-loading-content, .login-page .optics-loader-login { animation: none; opacity: 1; }
+    .optics-loader-mark::after { display: none; }
+  }
+}
+@media print { .optics-loader, .workspace-loading, .workspace-route-loading { display: none !important; } }

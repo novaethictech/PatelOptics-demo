@@ -1,0 +1,101 @@
+@import '@fontsource/noto-sans-gujarati/gujarati-600.css';
+
+.bill-pdf-share { border: 1px solid var(--border); background: var(--surface-alt); border-radius: 10px; padding: 14px; margin: 16px 0; }
+.bill-pdf-share > strong { display: flex; align-items: center; gap: 8px; }
+.bill-pdf-share .form-note { overflow-wrap: anywhere; margin: 8px 0; }
+.bill-pdf-share .form-actions { flex-wrap: wrap; justify-content: flex-start; }
+.bill-pdf-share .btn { white-space: normal; }
+.bill-pdf-source { position: fixed; left: -10000px; top: 0; width: 794px; pointer-events: none; }
+.bill-pdf-source .invoice-document.optical-invoice { width: 794px; max-width: none; padding: 32px; }
+.bill-pdf-source .optical-customer { grid-template-columns: 1.15fr 1fr; gap: 25px; }
+.bill-pdf-source .optical-settlement { grid-template-columns: 1fr 1fr; gap: 35px; }
+.bill-pdf-source .optical-invoice-header { flex-direction: row; flex-wrap: nowrap; gap: 20px; }
+.bill-pdf-source .optical-invoice-number { flex: 0 0 155px; display: block; text-align: right; }
+.bill-pdf-source .optical-shop h1 { font-size: 27px; }
+.bill-pdf-source .optical-invoice .optical-logo { width: 85px; height: 56px; }
+.bill-pdf-source .optical-invoice-number > strong { font-size: 22px; }
+@media print { .bill-pdf-source { display: none; } }
+
+/* Invoice-only styles: keep workspace themes, prescriptions and labels intact. */
+.invoice-document.optical-invoice {
+  --surface: #fff; --surface-alt: #fff; --text: #111; --muted: #444; --border: #aaa;
+  background: #fff; color: #111; color-scheme: light;
+  padding: 32px; min-height: 0; border: 0;
+  font: 12px/1.5 'IBM Plex Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.optical-invoice *, .optical-invoice *::before, .optical-invoice *::after { box-sizing: border-box; }
+.optical-invoice p { margin: 0; }
+.optical-invoice .invoice-print-notice { border: 1px solid #777; padding: 6px 10px; font-size: 11px; margin-bottom: 12px; }
+.optical-invoice-header { display: flex; justify-content: space-between; gap: 20px; border-top: 3px solid #111; border-bottom: 1px solid #111; padding: 20px 0; break-inside: avoid; }
+.optical-shop { display: flex; align-items: flex-start; gap: 15px; min-width: 0; }
+.optical-invoice .optical-logo { width: 85px; height: 56px; object-fit: contain; flex-shrink: 0; filter: grayscale(1); border-radius: 0; }
+.optical-shop h1 { font: 600 27px/1.1 'IBM Plex Sans', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 9px; overflow-wrap: anywhere; }
+.optical-shop p { font-size: 10.5px; line-height: 1.6; overflow-wrap: anywhere; }
+.optical-address { white-space: pre-line; }
+.optical-invoice-number { flex: 0 0 155px; text-align: right; overflow-wrap: anywhere; }
+.optical-invoice-number > span { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; }
+.optical-invoice-number > strong { display: block; font-size: 22px; line-height: 1.3; margin: 5px 0; }
+.optical-invoice-number p { font-size: 11px; }
+.optical-customer { display: grid; grid-template-columns: 1.15fr 1fr; gap: 25px; padding: 17px 0; break-inside: avoid; }
+.optical-label { display: block; font-weight: 600; letter-spacing: 1px; font-size: 9px; margin-bottom: 6px; }
+.optical-customer h2 { font-size: 15px; font-weight: 600; line-height: 1.4; margin: 0 0 5px; overflow-wrap: anywhere; }
+.optical-customer p { font-size: 11px; overflow-wrap: anywhere; }
+.optical-order-meta p { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 8px; margin-bottom: 5px; }
+.optical-order-meta strong { font-weight: 500; text-align: right; white-space: pre-wrap; }
+.optical-table-scroll { max-width: 100%; overflow: auto; }
+.optical-invoice .optical-items { width: 100%; min-width: 570px; table-layout: fixed; border-collapse: collapse; border: 1px solid #777; }
+.optical-invoice .optical-items th, .optical-invoice .optical-items td { border: 1px solid #aaa; padding: 9px 6px; font: inherit; font-size: 11px; vertical-align: top; text-align: right; background: #fff; color: #111; overflow-wrap: anywhere; }
+.optical-invoice .optical-items th { font-weight: 600; font-size: 10px; padding-top: 8px; padding-bottom: 8px; border-bottom-color: #111; white-space: normal; }
+.optical-invoice .optical-items :is(th,td):nth-child(1), .optical-invoice .optical-items :is(th,td):nth-child(3) { text-align: center; }
+.optical-invoice .optical-items th:first-child { white-space: nowrap; padding-left: 2px; padding-right: 2px; }
+.optical-invoice .optical-items :is(th,td):nth-child(2) { text-align: left; }
+.optical-invoice .optical-items td > strong { font: inherit; font-weight: 500; }
+.optical-invoice .optical-items td small { display: block; font-size: 9px; color: #444; font-weight: 400; line-height: 1.45; margin-top: 3px; white-space: pre-wrap; }
+.optical-invoice .optical-items tr:hover { background: #fff; }
+.optical-invoice .optical-items td:nth-child(n+4) { white-space: nowrap; }
+.optical-discount-note { font-size: 9px; padding-top: 6px; }
+.optical-settlement { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding: 18px 0; break-inside: avoid; }
+.optical-closing { break-inside: avoid; }
+.optical-payment-info p { font-size: 11px; }
+.optical-payment-info > strong { display: block; margin-top: 5px; font-weight: 500; font-size: 11px; }
+.optical-payment-info .optical-order-note { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.optical-totals { margin: 0; }
+.optical-totals > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 11px; }
+.optical-totals dd { margin: 0; white-space: nowrap; font-weight: 500; }
+.optical-totals .optical-grand-total { border-top: 1px solid #111; border-bottom: 1px solid #111; font-size: 15px; font-weight: 600; padding: 7px 0; margin: 4px 0; }
+.optical-totals .optical-balance { border-top: 1px solid #aaa; font-weight: 600; margin-top: 4px; padding-top: 7px; }
+.optical-invoice-footer { border-top: 1px solid #111; padding-top: 12px; break-inside: avoid; }
+.optical-terms { font: 400 11px/1.85 'Noto Sans Gujarati', sans-serif; }
+.optical-terms h2 { font: 600 12px/1.8 'Noto Sans Gujarati', sans-serif; margin: 0 0 4px; }
+.optical-terms ol { list-style-type: gujarati; padding-left: 21px; margin: 0; }
+.optical-terms li { padding-left: 3px; }
+.optical-thanks { text-align: center; border-top: 1px solid #ccc; margin-top: 13px; padding-top: 11px; }
+.optical-thanks > strong { font: 600 13px/1.7 'Noto Sans Gujarati', sans-serif; }
+.optical-thanks p { font-size: 9px; margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+@media screen and (max-width: 650px) {
+  .invoice-document.optical-invoice { padding: 20px 16px; }
+  .optical-invoice-header { flex-wrap: wrap; gap: 15px; }
+  .optical-invoice-number { flex-basis: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; text-align: left; }
+  .optical-invoice-number > strong { font-size: 18px; }
+  .optical-customer, .optical-settlement { grid-template-columns: 1fr; gap: 18px; }
+  .optical-shop h1 { font-size: 23px; }
+  .optical-invoice .optical-logo { width: 65px; height: 42px; }
+}
+@media print {
+  @page optical-invoice {
+    size: A4; margin: 13mm;
+    @bottom-right { content: "Page " counter(page) " / " counter(pages); font: 8pt 'IBM Plex Sans', sans-serif; color: #555; }
+  }
+  .print-page:has(.optical-invoice) { outline: none !important; }
+  .print-page .invoice-document.optical-invoice, .invoice-document.optical-invoice { page: optical-invoice; padding: 0; min-height: 0; border: 0; width: 100%; color: #111; font-size: 9pt; }
+  .optical-table-scroll { overflow: visible; }
+  .optical-invoice .optical-items { min-width: 0; }
+  .optical-invoice .optical-items thead { display: table-header-group; }
+  .optical-invoice .optical-items tr { break-inside: avoid; }
+  .optical-invoice .optical-items th, .optical-invoice .optical-items td { font-size: 9pt; }
+  .optical-invoice .optical-items th { font-size: 8pt; }
+  .optical-invoice .optical-items td small { font-size: 7.5pt; }
+  .optical-invoice-header { break-after: avoid; }
+  .optical-customer { break-after: avoid; }
+}

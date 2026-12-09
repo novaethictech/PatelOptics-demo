@@ -1,0 +1,30 @@
+import { paymentOptions, paymentChoice } from '../services/paymentOptions';
+import { useListState } from '../hooks/useListState';
+import { useRef, useState } from 'react';
+import { Pencil, Plus, Trash2, Wallet } from 'lucide-react';
+import { useDatabase } from '../store';
+import { expenseCategories, type Expense } from '../types';
+import { deleteExpense, saveExpense } from '../services/business';
+import { dateKey, dateLabel, inRange, match, money, periodRange, uid } from '../utils/format';
+import { NumberInput, ResponsiveTable, Badge, Button, Card, Confirm, Empty, ErrorMessage, Field, IconButton, Metric, Modal, PageHeader, SearchInput, toast, useFormAction } from '../components/ui';
+export default function Expenses() {
+  const db = useDatabase();
+  const [query, setQuery] = useListState('expenses:query', '', 'q');
+  const [category, setCategory] = useListState('expenses:category', 'All categories');
+  const [period, setPeriod] = useListState('expenses:period', 'This month');
+  const [editing, setEditing] = useState<Expense | null>(null);
+  const [deleting, setDeleting] = useState<Expense | null>(null);
+  const filtered = db.expenses.filter(e => inRange(e.date, periodRange(period)) && (category === 'All categories' || e.category === category) && match(query, e.note, e.category)).sort((a, b) => b.date.localeCompare(a.date));
+  const monthly = db.expenses.filter(e => inRange(e.date, periodRange('This month')));
+  return <div className="page"><PageHeader eyebrow="EVERYDAY OUTGOINGS" title="Expenses" description="Record shop expenses and review spending." action={<Button onClick={() => setEditing({ id: uid(), date: dateKey(), category: 'Other', amount: 0, note: '', method: 'UPI' })}><Plus size={17} />Add expense</Button>} /><div className="metrics-grid three"><Metric label="This month's expenses" value={money(monthly.reduce((s, e) => s + e.amount, 0))} detail={`${monthly.length} recorded expenses`} icon={<Wallet size={18} />} /><Metric label="Filtered total" value={money(filtered.reduce((s, e) => s + e.amount, 0))} detail={`${filtered.length} matching records`} icon={<Wallet size={18} />} /><Metric label="All-time expenses" value={money(db.expenses.reduce((s, e) => s + e.amount, 0))} detail="Simple expense tracking" icon={<Wallet size={18} />} /></div><Card><div className="toolbar"><SearchInput value={query} onChange={setQuery} placeholder="Search expense notes…" /><select aria-label="Expense period" value={period} onChange={e => setPeriod(e.target.value)}>{['This month', 'Last month', 'Last 7 days', 'Today', 'All time'].map(x => <option key={x}>{x}</option>)}</select><select aria-label="Expense category" value={category} onChange={e => setCategory(e.target.value)}>{['All categories', ...expenseCategories].map(x => <option key={x}>{x}</option>)}</select></div><div className="table-wrap"><ResponsiveTable className=""><thead><tr><th>Expense / note</th><th>Date</th><th>Payment method</th><th>Amount</th><th>Actions</th></tr></thead><tbody>{filtered.map(e => <tr key={e.id}><td><strong>{e.category}</strong><small>{e.note || 'No note'}</small></td><td data-label="Date">{dateLabel(e.date)}</td><td><Badge>{e.method}</Badge></td><td data-label="Amount" className="strong numeric">{money(e.amount)}</td><td><div className="row-actions"><IconButton label={`Edit ${e.category} expense`} onClick={() => setEditing({ ...e })}><Pencil size={16} /></IconButton><IconButton label={`Delete ${e.category} expense`} onClick={() => setDeleting(e)}><Trash2 size={16} /></IconButton></div></td></tr>)}</tbody></ResponsiveTable></div>{!filtered.length && <Empty title="No expenses in this view" description="Change your filters or record a new expense." />}</Card><p className="demo-caption">Simple business expense tracking. This is not a complete statutory accounting ledger.</p>
+    {editing && <ExpenseForm expense={editing} close={() => setEditing(null)} />}
+    {deleting && <Confirm title="Delete this expense?" description={`${deleting.category} · ${money(deleting.amount)} · ${dateLabel(deleting.date)}. This removes the expense from local demo reports and cannot be undone.`} confirm="Delete expense" onClose={() => setDeleting(null)} onConfirm={async () => { await deleteExpense(deleting.id); toast('Expense deleted'); }} />}
+  </div>;
+}
+function ExpenseForm({ expense, close }: { expense: Expense; close: () => void }) {
+  const [value, setValue] = useState(expense);
+  const original = useRef(JSON.stringify(expense));
+  const editing = useDatabase().expenses.some(item => item.id === expense.id);
+  const { error, busy, run } = useFormAction(close);
+  return <Modal title={editing ? "Edit expense" : "Record an expense"} onClose={close} dirty={JSON.stringify(value) !== original.current} busy={busy}><form onSubmit={e => run(async () => { await saveExpense(value); toast('Expense saved'); }, e)}><ErrorMessage message={error} /><div className="form-grid"><Field label="Date *"><input required type="date" max={dateKey()} value={value.date} onChange={e => setValue({ ...value, date: e.target.value })} /></Field><Field label="Category"><select value={value.category} onChange={e => setValue({ ...value, category: e.target.value as Expense['category'] })}>{expenseCategories.map(c => <option key={c}>{c}</option>)}</select></Field><Field label="Amount (₹) *"><NumberInput required min=".01" max="100000000" step=".01" value={value.amount} onValueChange={nextValue => setValue({ ...value, amount: nextValue })} /></Field><Field label="Payment method"><select value={paymentChoice(value.method)} onChange={e => setValue({ ...value, method: e.target.value as Expense['method'] })}>{paymentOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></Field><Field label="Note" className="full"><textarea rows={3} value={value.note} onChange={e => setValue({ ...value, note: e.target.value })} maxLength={1000} /></Field></div><div className="form-actions"><Button variant="secondary" data-dismiss disabled={busy}>Cancel</Button><Button type="submit" disabled={busy}>Save expense</Button></div></form></Modal>;
+}
